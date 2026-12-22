@@ -1,0 +1,127 @@
+{% block content %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habitat — Interior Design & Furniture Studio in Copenhagen</title>
+  <meta name="description"
+    content="Habitat is a Copenhagen interior design and furniture studio shaping warm, tactile, architectural homes — from full-home interiors to custom joinery. Free Bootstrap 5 template by uiCookies.">
+
+  <!-- Google Fonts: Cormorant Garamond (display) + Hanken Grotesk (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{% static 'css/vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'jquery.fancybox.min.css' %}" media="screen" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container-x">
+      <a class="brand" href="#top" aria-label="Habitat — home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Rajesh Ramamoorthy
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href='/'>Home</a>
+        <a href="#">New post</a>
+        <a href="#site-footer">About</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+  <!-- ================= STUDIO / DESIGNER ================= -->
+  <section class="section" id="studio" aria-label="Meet the studio">
+    <div class="container-x">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p}}
+        <button type="submit">Post<span class="fullstopcolor">.</span></button>
+      </form>
+    </div>
+  </section>
+  {%endblock%}
+  <!-- ================= FOOTER ================= -->
+  <a href="site-footer" id="site-footer"></a>
+  <footer class="site-footer">
+    <div class="container-x">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="Habitat — home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            Rajesh Ramamoorthy
+          </a>
+          <p></p>
+          <div class="socials">
+            <a href="#" aria-label="Habitat on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Habitat on Pinterest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path
+                  d="M12 7c-2 0-3.5 1.4-3.5 3.4 0 1 .5 1.7 1 1.7.3 0 .4-.6.4-.9 0-.9.9-1.9 2.1-1.9 1.2 0 2 .8 2 2.1 0 1.6-.8 2.9-1.9 2.9-.6 0-1-.5-.9-1.1.2-.8.5-1.5.5-2 0-1.5-1.9-1.3-1.9.6 0 .5.2.9.2.9L9 18" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Habitat on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Habitat on Houzz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M8 3v8l8 4v6H8v-5l-4-2V6z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bar">
+        <p>© 2026 Rajesh Ramamoorthy · Chennai · India ·All rights reserved.</p>
+        <p class="credit">Free template by <a href="https://uicookies.com" rel="noopener">uiCookies</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script src="static/css/js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  <script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=="
+    data-cf-beacon='{"version":"2024.11.0","token":"1aea4905526a46c1a4fc9bc1d0e89a42","r":1,"spa":2}'
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="{% static 'jquery.fancybox.min.js' %}"></script>
+  <script src="{% static 'css/script.js' %}"></script>
+
+</body>
+
+</html>

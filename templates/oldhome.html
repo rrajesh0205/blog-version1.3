@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="static/css/style2.css" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="static/css/jquery.fancybox.min.css" media="screen" />
+</head>
+<body>
+
+<header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="wordmark" href='/' aria-label="Fonting home"
+          ><img src="/static/letter-r.png" width="56" height="56" alt="" /><span class="wordmark-text"></span></a>
+        <div class="nav-links">
+          <a href='/' class="nav-links">Home.</a>
+          <a href='create' class="nav-links">Post.</a>
+          <a href="mailto:r.rajesh@hotmail.ca" title="r.rajesh@hotmail.ca" class="nav-links">Contact.</a>  
+        </div>
+      </nav>
+      <nav>   <hr>  <hr>  </nav>
+</header>
+
+<div class="container">
+  {% for article in object_list|dictsortreversed:"created_at" %}
+        <div class="article">
+            <div class="artbody">
+                <a class="arttitle" href="{% url 'detail' article.pk %}">{{ article.title }}</a>
+            </div>
+            <hr>
+                <div class="artbodynew">
+                    {{ article.body }}
+                </div>
+                <br>
+            
+            
+                
+            {% if article.img.url != Null %}
+                <center> <div class="imagediv">
+                    <a href={{article.img.url}} data-fancybox data-caption="..">
+	                <img class='pop' src={{article.img.url}} alt="" />
+                    </a>
+                    
+                </center>
+            {% endif %}
+            
+            <hr>
+            <div class="article1">
+                Posted on : {{ article.created_at }}
+                {% if article.updated_at != article.created_at %}
+                Post updated on : {{ article.updated_at }}
+                {% endif %}
+                <hr>
+                <a href="{% url 'article_edit' article.pk %}" class="tooltipedit"> Edit this post.
+                <img src="{% static 'edit.png' %}" width = "16" height = "16"/></a>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                <hr>
+                <a href="{% url 'delete' article.pk %}" class="tooltipedit" > Delete this post.
+                <img src="{% static 'trash.png' %}" width = "16" height = "16"/></a>
+                <hr>
+            </div>
+           
+
+
+
+        </div>
+  <br>
+  {% endfor %}
+
+</div>
+</div>  
+{% endblock %}
+
+
+
+
+
+
+</div>
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="{% static 'jquery.fancybox.min.js' %}"></script>
+<script src="{% static 'css/script.js' %}"></script>
+
+<script>
+function myFunction() {
+  var x = document.getElementById("myNavbar");
+  if (x.className === "navbar") {
+    x.className += " responsive";
+  } else {
+    x.className = "navbar";
+  }
+}
+</script>
+   
+</body>
+</html> 

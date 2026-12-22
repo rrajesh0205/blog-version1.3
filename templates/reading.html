@@ -1,0 +1,149 @@
+{% block content %}
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Long Way Around the Sentence — Quill</title>
+  <script src="/demo/assets/js/uic-demo-bar.js?v=20261217" defer></script>
+  <meta name="description"
+    content="On revision as a form of attention: why the seventh draft is often the first honest one, and how cutting a sentence you love is the surest way to hear the paragraph. An essay by Nora Ashby.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap">
+  <link rel="stylesheet" href="{%static 'css/css/vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{%static 'css/css/style.css' %}">
+  <link rel="stylesheet" type="text/css" href="{%static 'jquery.fancybox.min.css' %}" media="screen" />
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+  <!-- ===================== Header ===================== -->
+  <a class="to-top" id="siteHeader"></a>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href='/' aria-label="Quill — home"> <img src="{% static 'letter-r.png' %}" alt="Nora Ashby" width="20"
+          height="20">
+        Rajesh Ramamoorthy
+      </a>
+
+
+      <nav class="nav-primary" id="navPrimary" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href='/'>Home</a></li>
+          <li><a href="{% url 'create'  %}">New Post</a></li>
+          <li><a href="{% url 'reading'  %}" aria-current="page">All Posts</a></li>
+          <li><a class="to-bottom" href="#site-footer">About</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navPrimary">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== On the desk ===================== -->
+    {% for article in object_list|dictsortreversed:"created_at" %}
+    <section class="section desk" id="desk" aria-labelledby="desk-title">
+      <div class="wrap desk-grid">
+        <div class="desk-copy reveal">
+          <p class="kicker">{{ article.created_at }}</p>
+          <h2 id="desk-title"><a href="{% url 'detail' article.pk %}">{{ article.title }}</a></h2>
+          <p class="desk-note">
+            {{ article.body }}
+          </p>
+          <a class="textlink" href="{% url 'detail' article.pk %}">Continue reading
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+        <figure class="desk-figure reveal">
+          {% if article.img.url != Null %}
+          <a href={{article.img.url}} data-fancybox data-caption=".."> <img class='pop' src={{article.img.url}}
+              alt="" /></a>
+          {% endif %}
+        </figure>
+      </div>
+    </section>
+    <hr>
+    {% endfor %}
+    {% endblock %}
+  </main>
+
+<!-- ===================== Footer ===================== -->
+<a class="to-top" id="site-footer"></a>
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href='/' aria-label="Quill — home"><img src="{% static 'letter-r.png' %}" alt="Nora Ashby" width="20" height="20">
+            Rajesh Ramamoorthy
+          </a>
+          <p class="footer-colophon">
+            A personal writing journal by Rajesh Ramamoorthy. <br>
+            Set in <em>Newsreader</em> and <em>Hanken Grotesk</em>. <br>
+            Written slowly, on purpose.
+          </p>
+          <div class="footer-social">
+            <a href="https://rajeshramamoorthy.vercel.app/" title="Visit webpage of Rajesh Ramamoorthy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8" />
+                <path d="M3.6 15h16.8" />
+                <path d="M12 3a14.5 14.5 0 0 0 0 18" />
+                <path d="M12 3a14.5 14.5 0 0 1 0 18" />
+              </svg>
+            </a>
+            <a href="mailto:r.rajesh@hotmail.ca" title="Write to Rajesh Ramamoorthy by email: r.rajesh@hotmail.ca">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Written by Rajesh Ramamoorthy · Free template by uiCookies</p>
+        <a class="to-top" href="#siteHeader">Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{%static 'css/css/js/vendor/bootstrap.bundle.min.js' %}"></script>
+  <script src="{%static 'css/js/main.js' %}"></script>
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="{% static 'jquery.fancybox.min.js' %}"></script>
+
+  <script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=="
+    data-cf-beacon='{"version":"2024.11.0","token":"1aea4905526a46c1a4fc9bc1d0e89a42","r":1,"spa":2}'
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
